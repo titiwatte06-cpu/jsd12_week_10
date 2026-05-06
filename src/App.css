@@ -1,0 +1,211 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background-color: #1b120e;
+  color: #f5e7d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 193, 79, 0.18), transparent 20%),
+    radial-gradient(circle at 80% 15%, rgba(204, 149, 81, 0.16), transparent 18%),
+    url("https://images.unsplash.com/photo-1520975910080-5cf5c43090c0?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: soft-light;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 18, 14, 0.7), rgba(11, 6, 4, 0.96));
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-page {
+  width: 100%;
+  max-width: 520px;
+}
+
+.login-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(25, 18, 13, 0.92);
+  border: 1px solid rgba(239, 213, 179, 0.16);
+  border-radius: 36px;
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.5);
+  padding: 44px 38px;
+  backdrop-filter: blur(16px);
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(248, 213, 150, 0.16), transparent 20%),
+    radial-gradient(circle at bottom right, rgba(252, 227, 180, 0.12), transparent 18%);
+  pointer-events: none;
+}
+
+.login-card::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(255, 218, 165, 0.28);
+  border-radius: 30px;
+  pointer-events: none;
+}
+
+.login-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f2d3a1;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.login-card h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: #f6e7d2;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+.login-subtitle {
+  margin: 14px auto 28px;
+  color: #e7d5b4;
+  line-height: 1.7;
+  text-align: center;
+  max-width: 84%;
+}
+
+.login-form {
+  display: grid;
+  gap: 18px;
+}
+
+.login-form label {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #e6cfad;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 235, 183, 0.24);
+  border-radius: 20px;
+  background: rgba(28, 20, 14, 0.78);
+  color: #f7eed7;
+  font-size: 1rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.login-form input::placeholder {
+  color: rgba(255, 235, 183, 0.55);
+}
+
+.login-form input:focus {
+  outline: none;
+  border-color: rgba(255, 206, 126, 0.95);
+  box-shadow: 0 0 0 6px rgba(255, 200, 120, 0.18);
+  transform: translateY(-1px);
+}
+
+.login-form input.input-error {
+  border-color: #ffb56b;
+  box-shadow: 0 0 0 6px rgba(255, 141, 80, 0.18);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: #ffcd96;
+  font-size: 0.92rem;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #c89d4a 0%, #f0c980 40%, #bea56e 100%);
+  color: #2a190c;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  box-shadow: 0 18px 30px rgba(90, 54, 18, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 38px rgba(90, 54, 18, 0.26);
+}
+
+.login-message {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 229, 184, 0.16);
+  color: #fff4d3;
+  border: 1px solid rgba(255, 201, 117, 0.26);
+  font-size: 0.96rem;
+  text-align: center;
+}
+
+.login-note {
+  margin-top: 26px;
+  color: #d6c3a1;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.login-note p {
+  margin: 8px 0;
+}
+
+@media (max-width: 520px) {
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-card h1 {
+    font-size: 2rem;
+  }
+}
