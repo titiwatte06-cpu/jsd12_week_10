@@ -64,23 +64,26 @@ const Login = () => {
     }
 
     // ตรวจสอบว่าอีเมลและรหัสผ่านตรงกับข้อมูลในระบบหรือไม่
-    const user = mockUsers.find(u => u.email === email && u.password === password);
+    const email = mockUsers.find(u => u.email === email && u.password === password);
+    const password = mockUsers.find()
 
-    if (!user) {
+    if (!email) {
       setMessage('อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณากรอกใหม่อีกครั้ง');
-      localStorage.removeItem('user');
+      localStorage.removeItem('email');
       return;
     }
 
     // ถ้าตรงกัน บันทึกข้อมูลและแสดงข้อความสำเร็จ
-    const userData = { email, password };
-    localStorage.setItem('user', JSON.stringify(userData));
+    const userData = { email };
+    localStorage.setItem('email', JSON.stringify(userData));
     setMessage('เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับ ' + email);
     setEmail('');
     setPassword('');
     setEmailError('');
     setPasswordError('');
     return;
+
+
   };
 
   return (
